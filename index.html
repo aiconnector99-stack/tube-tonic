@@ -40,7 +40,7 @@
     padding-left: calc(var(--safe-l) + 14px); padding-right: calc(var(--safe-r) + 14px);
   }
   #top { top: 0; padding-top: calc(var(--safe-t) + 12px); justify-content: space-between; }
-  #bottom { bottom: 0; padding-bottom: calc(var(--safe-b) + 16px); justify-content: center; gap: 14px; }
+  #bottom { bottom: 0; padding-bottom: calc(var(--safe-b) + 16px); justify-content: center; gap: 10px; }
   .title { text-align: center; line-height: 1.15; }
   .title b { display: block; font-size: 22px; font-weight: 900; }
   .title span { font-size: 14px; color: var(--ink-dim); font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -55,10 +55,10 @@
     display: grid; place-items: center; position: relative; box-shadow: 0 4px 14px rgba(0,0,0,0.06);
   }
   .tool {
-    min-width: 84px; height: 56px; border-radius: 18px; border: 1px solid var(--edge);
+    min-width: 70px; height: 56px; border-radius: 18px; border: 1px solid var(--edge);
     background: var(--card); color: var(--ink); font-weight: 800; font-size: 14px; cursor: pointer;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    position: relative; box-shadow: 0 4px 14px rgba(0,0,0,0.06); padding: 0 14px;
+    position: relative; box-shadow: 0 4px 14px rgba(0,0,0,0.06); padding: 0 10px; font-family: inherit;
   }
   .tool i { font-style: normal; font-size: 20px; line-height: 1; }
   .tool:disabled { opacity: 0.45; }
@@ -104,6 +104,25 @@
   .homeBtns { width: min(300px, 100%); display: flex; flex-direction: column; gap: 12px; }
   .homeBtns .btn small { display: block; font-size: 12px; font-weight: 700; opacity: 0.85; }
   .homeBtns .btn { height: 64px; }
+  .homeGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .homeGrid .btn { height: 64px; font-size: 16px; }
+  .btn.alt { background: var(--accent-2); color: #fff; box-shadow: 0 6px 18px rgba(255, 138, 92, 0.35); }
+  .btn.calm { background: #7a6cf0; color: #fff; box-shadow: 0 6px 18px rgba(122, 108, 240, 0.3); }
+  .levelsCard { width: min(420px, 100%); max-height: calc(100vh - 60px); padding-bottom: 14px; }
+  .levelsHead { display: flex; justify-content: space-between; align-items: center; }
+  .levelsScroll { overflow-y: auto; text-align: left; touch-action: pan-y; -webkit-overflow-scrolling: touch; margin: 0 -6px; padding: 0 6px; }
+  .chap h3 { margin: 14px 0 8px; font-size: 15px; display: flex; justify-content: space-between; color: var(--ink); }
+  .chap h3 span { color: var(--ink-dim); font-weight: 700; }
+  .grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .lv {
+    aspect-ratio: 1; border-radius: 14px; border: 1px solid var(--edge); background: rgba(255,255,255,0.35);
+    font-weight: 900; font-size: 16px; color: var(--ink); font-family: inherit; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0;
+  }
+  .lv small { font-size: 9px; color: #f5b82e; letter-spacing: 1px; height: 11px; line-height: 11px; }
+  .lv.cur { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+  .lv:disabled { opacity: 0.35; cursor: default; }
+  .lv .q { font-size: 9px; color: var(--ink-dim); }
   .soon { color: var(--ink-dim); font-size: 13px; font-weight: 700; margin-top: 18px; }
   .version { position: fixed; bottom: calc(var(--safe-b) + 8px); left: 0; right: 0; font-size: 11px; color: var(--ink-dim); opacity: 0.7; }
   .heroTube { width: 70px; height: 150px; margin: 0 auto 20px; display: block; }
@@ -134,6 +153,8 @@
 </div>
 <div class="bar" id="bottom">
   <button class="tool" id="undoBtn" aria-label="Undo"><i>↶</i>Undo<span class="badge" id="undoBadge">5</span></button>
+  <button class="tool" id="hintBtn" aria-label="Hint"><i>💡</i>Hint<span class="badge" id="hintBadge">3</span></button>
+  <button class="tool" id="extraBtn" aria-label="Add an extra tube"><i>＋</i>Tube<span class="badge" id="extraBadge">3</span></button>
   <button class="tool" id="restartBtn" aria-label="Restart"><i>↻</i>Restart</button>
 </div>
 <div id="toast"></div>
@@ -155,10 +176,15 @@
   <div class="tag">COLOR SORT PUZZLE</div>
   <div class="homeBtns">
     <button class="btn" id="playBtn">Play<small id="playSub">Level 1</small></button>
-    <button class="btn ghost" id="homeSettingsBtn">Settings</button>
+    <div class="homeGrid">
+      <button class="btn alt" id="dailyBtn">Daily Tonic<small id="dailySub">New puzzle</small></button>
+      <button class="btn calm" id="zenBtn">Zen<small>No counting</small></button>
+      <button class="btn ghost" id="levelsBtn">Levels</button>
+      <button class="btn ghost" id="homeSettingsBtn">Settings</button>
+    </div>
   </div>
-  <div class="soon">Daily Tonic, Zen mode and themes are coming soon.</div>
-  <div class="version">v0.3.0</div>
+  <div class="soon">Themes and the shop are coming soon.</div>
+  <div class="version">v0.4.0</div>
 </div>
 
 <div class="overlay" id="win">
@@ -176,7 +202,15 @@
     <h2>No moves left</h2>
     <div class="sub">Undo a few pours or start the level again.</div>
     <button class="btn" id="stuckUndoBtn">Undo</button>
+    <button class="btn ghost" id="stuckExtraBtn">Add an extra tube</button>
     <button class="btn ghost" id="stuckRestartBtn">Restart</button>
+  </div>
+</div>
+
+<div class="overlay" id="levels">
+  <div class="card levelsCard">
+    <div class="levelsHead"><h2>Levels</h2><button class="round" id="levelsClose" aria-label="Close">✕</button></div>
+    <div class="levelsScroll" id="levelsList"></div>
   </div>
 </div>
 
@@ -189,7 +223,8 @@
     <label class="setting"><span>Quick pour<small>Faster pouring animation</small></span><span class="switch"><input type="checkbox" id="optQuick"><i></i></span></label>
     <div class="help">
       Tap a tube to pick it up, then tap another tube to pour. You can pour onto the same color or into an empty tube.
-      Fill every tube with a single color to win.
+      Fill every tube with a single color to win. From level 51, some levels hide lower layers as "?" until you uncover them.
+      Hints and extra tubes refill every day.
     </div>
     <button class="btn" id="settingsDone">Done</button>
   </div>
@@ -310,12 +345,45 @@ function solve(tubes, H, budget = 60000) {
 
 const GEN_VERSION = 2;      // bump when level generation changes
 const levelCache = new Map();
+// Some levels hide lower layers ("?") until they are uncovered.
+function hiddenLevel(n) {
+  if (n < 51) return false;
+  if (n <= 100) return n % 2 === 0;
+  if (n <= 200) return n % 3 !== 0;
+  return n % 2 === 0;
+}
 function makeLevel(n) {
   if (levelCache.has(n)) return levelCache.get(n);
-  let { colors, height: H, spares } = levelParams(n);
+  const g = generate(n * 104729, levelParams(n), n > 1);
+  const level = { ...g, mode: 'levels', id: 'L' + n, n, hidden: hiddenLevel(n) };
+  levelCache.set(n, level);
+  return level;
+}
+function dateKey(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function dayNumber(key) { const [y, m, d] = key.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); }
+function makeDaily(key = dateKey()) {
+  const id = 'D' + key;
+  if (levelCache.has(id)) return levelCache.get(id);
+  const dn = dayNumber(key), dow = new Date(dn * 864e5).getUTCDay(); // 0 = Sunday
+  const params = { colors: dow === 0 || dow >= 5 ? 9 : 8, height: 4, spares: 2 };
+  const g = generate((dn + 1000003) * 7919, params, true);
+  const level = { ...g, mode: 'daily', id, key, hidden: dow === 0 };
+  levelCache.set(id, level);
+  return level;
+}
+function makeZen(seed) {
+  const r = mulberry32(seed);
+  const params = { colors: 5 + Math.floor(r() * 4), height: 4, spares: 2 };
+  const g = generate(seed * 31 + 17, params, true);
+  return { ...g, mode: 'zen', id: 'Z' + seed, seed, hidden: false };
+}
+function generate(seedBase, params, strict) {
+  let { colors, height: H, spares } = params;
   for (let attempt = 0; attempt < 60; attempt++) {
     if (attempt === 30) spares++;               // safety net: one more empty tube
-    const rnd = mulberry32(n * 104729 + attempt * 7);
+    const rnd = mulberry32(seedBase + attempt * 7);
     const pick = shuffle(PALETTE.map((_, i) => i), rnd).slice(0, colors);
     const units = [];
     for (let c = 0; c < colors; c++) for (let k = 0; k < H; k++) units.push(c);
@@ -324,17 +392,15 @@ function makeLevel(n) {
     for (let t = 0; t < colors; t++) tubes.push(units.slice(t * H, t * H + H));
     // Reject boards that start with a finished tube or a run of 3+ on top (too easy).
     if (tubes.some(t => t.every(x => x === t[0]))) continue;
-    if (n > 1 && tubes.some(t => t[H - 1] === t[H - 2] && t[H - 2] === t[H - 3])) continue;
+    if (strict && tubes.some(t => t[H - 1] === t[H - 2] && t[H - 2] === t[H - 3])) continue;
     for (let s = 0; s < spares; s++) tubes.push([]);
     const strs = tubes.map(t => t.map(x => String.fromCharCode(97 + x)).join(''));
     const sol = solve(strs, H);
     if (!sol) continue;
-    if (n > 1 && sol.length < Math.round(colors * 1.8)) continue; // too short to be interesting
-    const level = { n, H, tubes: tubes.map(t => t.map(x => pick[x])), par: sol.length, solution: sol };
-    levelCache.set(n, level);
-    return level;
+    if (strict && sol.length < Math.round(colors * 1.8)) continue; // too short to be interesting
+    return { H, tubes: tubes.map(t => t.map(x => pick[x])), par: sol.length, solution: sol };
   }
-  throw new Error('Could not generate level ' + n);
+  throw new Error('Could not generate puzzle ' + seedBase);
 }
 
 // ======================================================================
@@ -349,6 +415,23 @@ const settings = Object.assign({ sound: true, vibe: true, symbols: false, quick:
 const progress = Object.assign({ level: 1, stars: {} }, store.get('tt.progress', {}));
 const saveSettings = () => store.set('tt.settings', settings);
 const saveProgress = () => store.set('tt.progress', progress);
+const HELPER_DAILY_CAP = 3;
+const helpers = Object.assign({ hints: 3, extras: 3, refill: dateKey() }, store.get('tt.helpers', {}));
+const daily = Object.assign({ last: null, streak: 0, best: 0, solved: 0 }, store.get('tt.daily', {}));
+const zen = Object.assign({ solved: 0 }, store.get('tt.zen', {}));
+const saveHelpers = () => store.set('tt.helpers', helpers);
+const saveDaily = () => store.set('tt.daily', daily);
+const saveZen = () => store.set('tt.zen', zen);
+// Free helpers come back by one each day, up to the daily cap (earned extras above the cap are kept).
+function refillHelpers() {
+  const today = dateKey();
+  if (helpers.refill === today) return;
+  const days = Math.max(1, dayNumber(today) - dayNumber(helpers.refill || today));
+  if (helpers.hints < HELPER_DAILY_CAP) helpers.hints = Math.min(HELPER_DAILY_CAP, helpers.hints + days);
+  if (helpers.extras < HELPER_DAILY_CAP) helpers.extras = Math.min(HELPER_DAILY_CAP, helpers.extras + days);
+  helpers.refill = today;
+  saveHelpers();
+}
 
 // ======================================================================
 // Native bridges (Android build only)
@@ -406,6 +489,9 @@ const Sfx = (() => {
 const UNDOS_PER_LEVEL = 5;
 let L = null;           // current level definition
 let tubes = [];         // array of arrays of palette indices (bottom -> top)
+let hid = [];           // parallel to tubes: true = layer still hidden ("?")
+let extraAdded = 0;     // extra empty tubes added to this puzzle
+let hint = null;        // { from, to, t } while a hint is showing
 let H = 4;
 let history = [];       // [{from, to, n}]
 let moves = 0, undos = UNDOS_PER_LEVEL;
@@ -418,24 +504,37 @@ const shakeT = [];      // per-tube wiggle timers
 
 const $ = id => document.getElementById(id);
 
-function loadLevel(n, resume) {
-  L = makeLevel(n);
-  H = L.H;
-  const saved = resume ? store.get('tt.current', null) : null;
-  if (saved && saved.n === n && saved.gen === GEN_VERSION && saved.tubes && saved.tubes.length >= L.tubes.length) {
-    tubes = saved.tubes; history = saved.history || []; moves = saved.moves || 0; undos = saved.undos ?? UNDOS_PER_LEVEL;
+const saveKey = mode => mode === 'levels' ? 'tt.current' : 'tt.current.' + mode;
+const undoLimit = () => L.mode === 'zen' ? -1 : UNDOS_PER_LEVEL;   // -1 = unlimited
+function initialHidden(ts) { return ts.map(t => t.map((_, i) => !!L.hidden && i < t.length - 1)); }
+function freshBoard() {
+  tubes = L.tubes.map(t => t.slice());
+  for (let k = 0; k < extraAdded; k++) tubes.push([]);
+  hid = initialHidden(tubes);
+}
+function loadGame(def, resume) {
+  L = def; H = L.H;
+  const saved = resume ? store.get(saveKey(L.mode), null) : null;
+  if (saved && saved.id === L.id && saved.gen === GEN_VERSION && saved.tubes && saved.tubes.length >= L.tubes.length) {
+    tubes = saved.tubes; history = saved.history || []; moves = saved.moves || 0;
+    undos = saved.undos ?? undoLimit(); extraAdded = saved.extraAdded || 0;
+    hid = saved.hid && saved.hid.length === tubes.length ? saved.hid : tubes.map(t => t.map(() => false));
   } else {
-    tubes = L.tubes.map(t => t.slice()); history = []; moves = 0; undos = UNDOS_PER_LEVEL;
+    extraAdded = 0; freshBoard(); history = []; moves = 0; undos = undoLimit();
   }
-  selected = -1; anim = null; won = false; sparkles.length = 0;
-  lift.length = 0; shakeT.length = 0;
-  for (let i = 0; i < tubes.length; i++) { lift.push(0); shakeT.push(0); }
+  selected = -1; anim = null; won = false; hint = null; sparkles.length = 0;
+  resetTubeFx();
   saveCurrent();
   layout(); updateUi();
   // Warm the cache for the next level while the player thinks.
-  setTimeout(() => { try { makeLevel(n + 1); } catch {} }, 400);
+  if (L.mode === 'levels') setTimeout(() => { try { makeLevel(L.n + 1); } catch {} }, 400);
 }
-function saveCurrent() { store.set('tt.current', { n: L.n, gen: GEN_VERSION, tubes, history, moves, undos }); }
+function loadLevel(n, resume) { loadGame(makeLevel(n), resume); }
+function resetTubeFx() { lift.length = 0; shakeT.length = 0; for (let i = 0; i < tubes.length; i++) { lift.push(0); shakeT.push(0); } }
+function saveCurrent() {
+  store.set(saveKey(L.mode), { id: L.id, seed: L.seed, gen: GEN_VERSION, tubes, hid, history, moves, undos, extraAdded });
+}
+function revealTops() { tubes.forEach((t, i) => { if (t.length) hid[i][t.length - 1] = false; }); }
 
 const top = t => t[t.length - 1];
 const isUniform = t => t.every(x => x === t[0]);
@@ -462,6 +561,7 @@ function isWon() { return tubes.every(t => !t.length || isComplete(t)); }
 function tapTube(i) {
   Sfx.unlock();
   if (anim || won) return;
+  hint = null;
   if (selected === -1) {
     if (!tubes[i].length || isComplete(tubes[i])) { wiggle(i); return; }
     selected = i; Sfx.clink(); buzz('light');
@@ -489,7 +589,8 @@ function startPour(a, b) {
 }
 function commitPour() {
   const { a, b, n } = anim;
-  for (let k = 0; k < n; k++) tubes[b].push(tubes[a].pop());
+  for (let k = 0; k < n; k++) { tubes[b].push(tubes[a].pop()); hid[a].pop(); hid[b].push(false); }
+  revealTops();
   history.push({ from: a, to: b, n });
   moves++;
   anim.committed = true;
@@ -509,36 +610,86 @@ function afterPour() {
 
 function undo() {
   if (anim || won || !history.length) return;
-  if (undos <= 0) { toast('No undos left. Try Restart.'); Sfx.nope(); return; }
+  if (undos === 0) { toast('No undos left. Try Restart.'); Sfx.nope(); return; }
   const m = history.pop();
-  for (let k = 0; k < m.n; k++) tubes[m.from].push(tubes[m.to].pop());
-  moves = Math.max(0, moves - 1); undos--; selected = -1;
+  for (let k = 0; k < m.n; k++) { tubes[m.from].push(tubes[m.to].pop()); hid[m.to].pop(); hid[m.from].push(false); }
+  moves = Math.max(0, moves - 1); if (undos > 0) undos--; selected = -1; hint = null;
   Sfx.undo(); buzz('light');
   saveCurrent(); updateUi();
 }
 function restart() {
   if (anim) return;
-  tubes = L.tubes.map(t => t.slice()); history = []; moves = 0; undos = UNDOS_PER_LEVEL; selected = -1; won = false;
-  saveCurrent(); updateUi();
+  freshBoard(); history = []; moves = 0; undos = undoLimit(); selected = -1; won = false; hint = null;
+  resetTubeFx(); saveCurrent(); updateUi();
+}
+
+// ---------- Helpers: hint and extra tube ----------
+function useHint() {
+  if (anim || won) return;
+  refillHelpers();
+  if (helpers.hints <= 0) { toast('No hints left. They refill every day.'); Sfx.nope(); return; }
+  const strs = tubes.map(t => t.map(x => String.fromCharCode(97 + x)).join(''));
+  const sol = solve(strs, H, 40000);
+  if (!sol) { toast('No way forward from here. Try Undo.'); Sfx.nope(); return; }
+  if (!sol.length) return;
+  helpers.hints--; saveHelpers();
+  selected = -1;
+  hint = { from: sol[0][0], to: sol[0][1], t: 0 };
+  Sfx.clink(); buzz('light'); updateUi();
+}
+function addExtraTube() {
+  if (anim || won) return;
+  refillHelpers();
+  if (extraAdded >= 1) { toast('One extra tube per puzzle.'); Sfx.nope(); return; }
+  if (helpers.extras <= 0) { toast('No extra tubes left. They refill every day.'); Sfx.nope(); return; }
+  helpers.extras--; saveHelpers();
+  extraAdded++;
+  tubes.push([]); hid.push([]); lift.push(0); shakeT.push(0);
+  hint = null; selected = -1;
+  layout(); saveCurrent(); updateUi();
+  Sfx.complete(); buzz('medium'); toast('Extra tube added');
 }
 
 function starsFor(m, par) { return m <= par ? 3 : m <= Math.ceil(par * 1.3) + 2 ? 2 : 1; }
 function winLevel() {
-  won = true;
+  won = true; hint = null;
   const s = starsFor(moves, L.par);
-  const prev = progress.stars[L.n] || 0;
-  if (s > prev) progress.stars[L.n] = s;
-  if (L.n >= progress.level) progress.level = L.n + 1;
-  saveProgress();
-  store.set('tt.current', null);
+  let title = '', sub = `${moves} moves · par ${L.par}`, next = 'Next level', reward = '';
+  if (L.mode === 'levels') {
+    const firstTime = L.n >= progress.level;
+    const prev = progress.stars[L.n] || 0;
+    if (s > prev) progress.stars[L.n] = s;
+    if (firstTime) progress.level = L.n + 1;
+    saveProgress();
+    if (firstTime && L.n % 10 === 0) { helpers.hints++; saveHelpers(); reward = `Reward: +1 hint for reaching level ${L.n}!`; }
+    title = `Level ${L.n} complete!`;
+  } else if (L.mode === 'daily') {
+    const today = L.key;
+    if (daily.last !== today) {
+      const yesterday = dateKey(new Date(Date.now() - 864e5));
+      daily.streak = daily.last === yesterday ? daily.streak + 1 : 1;
+      daily.best = Math.max(daily.best, daily.streak); daily.solved++; daily.last = today; saveDaily();
+      if (daily.streak % 3 === 0) { helpers.extras++; saveHelpers(); reward = `Reward: +1 extra tube for a ${daily.streak}-day streak!`; }
+    }
+    title = 'Daily Tonic solved!';
+    sub += ` · streak ${daily.streak} day${daily.streak === 1 ? '' : 's'}`;
+    next = 'Back home';
+  } else {
+    zen.solved++; saveZen();
+    title = 'Puzzle solved!'; sub = `${moves} moves · ${zen.solved} zen puzzles solved`; next = 'Next puzzle';
+  }
+  store.set(saveKey(L.mode), null);
   Sfx.win(); buzz('heavy');
   for (let i = 0; i < 4; i++) setTimeout(() => {
     const W = innerWidth; burst(W * (0.2 + Math.random() * 0.6), innerHeight * (0.3 + Math.random() * 0.3), PALETTE[(Math.random() * 12) | 0].c, 24);
   }, i * 150);
   setTimeout(() => {
-    $('winTitle').textContent = `Level ${L.n} complete!`;
+    $('winTitle').textContent = title;
+    $('winStars').style.display = L.mode === 'zen' ? 'none' : '';
     $('winStars').innerHTML = [1, 2, 3].map(k => `<span class="${k <= s ? 'on' : 'off'}">★</span>`).join('');
-    $('winSub').textContent = `${moves} moves · target ${L.par}`;
+    $('winSub').textContent = sub + (reward ? '\n' + reward : '');
+    $('winSub').style.whiteSpace = 'pre-line';
+    $('nextBtn').textContent = next;
     showOverlay('win');
   }, 700);
 }
@@ -616,12 +767,18 @@ function drawTube(i, segs, ox, oy, rot, pivotX, pivotY) {
   for (const s of segs) {
     if (s.amount <= 0) continue;
     const y1 = bottom - (level + s.amount) * lh, y2 = bottom - level * lh;
-    const col = PALETTE[s.color].c;
+    const col = s.hidden ? '#59636d' : PALETTE[s.color].c;
     const grad = ctx.createLinearGradient(x, 0, x + w, 0);
     grad.addColorStop(0, shade(col, -0.12)); grad.addColorStop(0.45, shade(col, 0.12)); grad.addColorStop(1, shade(col, -0.2));
     ctx.fillStyle = grad;
     ctx.fillRect(x, y1, w, y2 - y1 + 0.5);
-    if (settings.symbols && s.amount >= 0.6) {
+    if (s.hidden) {
+      ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(x, y1, w, Math.max(1, w * 0.03));
+      ctx.fillStyle = 'rgba(255,255,255,0.8)';
+      ctx.font = `900 ${Math.round(w * 0.42)}px system-ui, sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('?', x + w / 2, y2 - lh / 2);
+    } else if (settings.symbols && s.amount >= 0.6) {
       ctx.fillStyle = 'rgba(255,255,255,0.85)';
       ctx.font = `900 ${Math.round(w * 0.36)}px system-ui, sans-serif`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -648,7 +805,7 @@ function drawTube(i, segs, ox, oy, rot, pivotX, pivotY) {
   ctx.fillStyle = 'rgba(150, 175, 175, 0.75)';
   roundRect(ctx, x - w * 0.1, y - w * 0.1, w * 1.2, w * 0.2, w * 0.1); ctx.fill();
   // Cork on completed tubes
-  if (segs.length === 1 && Math.abs(segs[0].amount - H) < 0.01 && !rot) {
+  if (segs.length === 1 && !segs[0].hidden && Math.abs(segs[0].amount - H) < 0.01 && !rot) {
     const cg = ctx.createLinearGradient(0, y - w * 0.5, 0, y);
     cg.addColorStop(0, '#d9a66b'); cg.addColorStop(1, '#a8743c');
     ctx.fillStyle = cg;
@@ -667,9 +824,13 @@ function shade(hex, amt) {
   const t = amt < 0 ? 0 : 255, p = Math.abs(amt);
   return `rgb(${Math.round((t - r) * p + r)},${Math.round((t - g) * p + g)},${Math.round((t - b) * p + b)})`;
 }
-function segsOf(t, removeTop = 0, add = null) {
-  const out = [];
-  for (const c of t) { const last = out[out.length - 1]; if (last && last.color === c) last.amount++; else out.push({ color: c, amount: 1 }); }
+function segsOf(i, removeTop = 0, add = null) {
+  const out = [], t = tubes[i], hm = hid[i] || [];
+  t.forEach((c, k) => {
+    const h = !!hm[k], last = out[out.length - 1];
+    if (last && !h && !last.hidden && last.color === c) last.amount++;
+    else out.push({ color: c, amount: 1, hidden: h });
+  });
   if (removeTop > 0 && out.length) { const last = out[out.length - 1]; last.amount -= removeTop; }
   if (add) { const last = out[out.length - 1]; if (last && last.color === add.color) last.amount += add.amount; else out.push({ color: add.color, amount: add.amount }); }
   return out;
@@ -728,8 +889,8 @@ function render(dt) {
   for (let i = 0; i < tubes.length; i++) {
     if (A && i === A.a) continue;
     let segs;
-    if (A && i === A.b && !anim.committed) segs = segsOf(tubes[i], 0, { color: A.color, amount: A.n * A.transfer });
-    else segs = segsOf(tubes[i]);
+    if (A && i === A.b && !anim.committed) segs = segsOf(i, 0, { color: A.color, amount: A.n * A.transfer });
+    else segs = segsOf(i);
     const shake = shakeT[i] > 0 ? Math.sin(shakeT[i] / 25) * geo.tw * 0.12 * (shakeT[i] / 350) : 0;
     drawTube(i, segs, shake, -lift[i] * geo.lh * 0.6, 0);
   }
@@ -742,8 +903,30 @@ function render(dt) {
       ctx.lineWidth = geo.tw * 0.16;
       ctx.beginPath(); ctx.moveTo(A.mx, A.my + geo.tw * 0.05); ctx.lineTo(A.mx, surf); ctx.stroke();
     }
-    const segs = anim && anim.committed ? segsOf(tubes[A.a]) : segsOf(tubes[A.a], A.n * A.transfer);
+    const segs = anim && anim.committed ? segsOf(A.a) : segsOf(A.a, A.n * A.transfer);
     drawTube(A.a, segs, A.ox, A.oy, A.rot, A.mx, A.my);
+  }
+
+  // Hint: pulse both tubes and draw an arrow from source to target
+  if (hint && !anim && geo.list[hint.from] && geo.list[hint.to]) {
+    hint.t += dt;
+    const pulse = 0.55 + 0.45 * Math.sin(hint.t / 180);
+    const pa = tubePos(hint.from), pb = tubePos(hint.to);
+    ctx.lineWidth = Math.max(2, geo.tw * 0.09);
+    for (const [p, c] of [[pa, '255, 138, 92'], [pb, '47, 179, 154']]) {
+      ctx.strokeStyle = `rgba(${c}, ${pulse})`;
+      roundRect(ctx, p.x - geo.tw * 0.22, p.y - geo.tw * 0.3, p.w + geo.tw * 0.44, p.h + geo.tw * 0.45, geo.tw * 0.35); ctx.stroke();
+    }
+    const x1 = pa.x + pa.w / 2, y1 = pa.y - geo.tw * 0.5, x2 = pb.x + pb.w / 2, y2 = pb.y - geo.tw * 0.5;
+    const cx = (x1 + x2) / 2, cy = Math.min(y1, y2) - geo.tw * 1.1 - Math.abs(x2 - x1) * 0.08;
+    ctx.strokeStyle = `rgba(255, 138, 92, ${0.6 + 0.4 * pulse})`; ctx.lineCap = 'round';
+    ctx.lineWidth = Math.max(3, geo.tw * 0.1);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(cx, cy, x2, y2); ctx.stroke();
+    const ang = Math.atan2(y2 - cy, x2 - cx), hl = geo.tw * 0.35;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2); ctx.lineTo(x2 - hl * Math.cos(ang - 0.5), y2 - hl * Math.sin(ang - 0.5));
+    ctx.moveTo(x2, y2); ctx.lineTo(x2 - hl * Math.cos(ang + 0.5), y2 - hl * Math.sin(ang + 0.5));
+    ctx.stroke();
   }
 
   // Sparkles
@@ -767,44 +950,111 @@ function burst(x, y, color, count) {
 // ======================================================================
 // UI
 // ======================================================================
-const overlays = ['home', 'win', 'stuck', 'settings'];
+const overlays = ['home', 'win', 'stuck', 'settings', 'levels'];
 let settingsReturn = null;
 function showOverlay(id) {
   for (const o of overlays) $(o).classList.toggle('show', o === id);
-  const inGame = id !== 'home' && !(id === 'settings' && settingsReturn === 'home');
+  const inGame = id !== 'home' && id !== 'levels' && !(id === 'settings' && settingsReturn === 'home');
   $('top').style.visibility = $('bottom').style.visibility = inGame ? 'visible' : 'hidden';
 }
 function current() { return overlays.find(o => $(o).classList.contains('show')) || null; }
+function prettyDate(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
 function updateUi() {
   if (!L) return;
-  $('levelLabel').textContent = `Level ${L.n}`;
-  // Move count vs par, coloured by the stars you'd get if you finished now.
-  const st = starsFor(moves, L.par);
-  $('movesLabel').innerHTML = `Move <em class="s${st}">${moves}</em> · Par ${L.par}<span class="stars-mini">${'★'.repeat(st)}</span>`;
-  $('undoBadge').textContent = undos;
-  $('undoBtn').disabled = !history.length || undos <= 0;
+  $('levelLabel').textContent = L.mode === 'levels' ? `Level ${L.n}` : L.mode === 'daily' ? `Daily · ${prettyDate(L.key)}` : 'Zen';
+  if (L.mode === 'zen') {
+    $('movesLabel').innerHTML = `Move <em>${moves}</em> · relax`;
+  } else {
+    // Move count vs par, coloured by the stars you'd get if you finished now.
+    const st = starsFor(moves, L.par);
+    $('movesLabel').innerHTML = `Move <em class="s${st}">${moves}</em> · Par ${L.par}<span class="stars-mini">${'★'.repeat(st)}</span>`;
+  }
+  $('undoBadge').textContent = undos < 0 ? '∞' : undos;
+  $('undoBtn').disabled = !history.length || undos === 0;
+  $('hintBadge').textContent = helpers.hints;
+  $('extraBadge').textContent = extraAdded ? '✓' : helpers.extras;
+  $('extraBtn').disabled = extraAdded >= 1;
+  $('stuckExtraBtn').style.display = extraAdded < 1 && helpers.extras > 0 ? '' : 'none';
 }
-function updateHome() { $('playSub').textContent = `Level ${progress.level}`; }
+function updateHome() {
+  refillHelpers();
+  $('playSub').textContent = `Level ${progress.level}`;
+  const today = dateKey();
+  const yesterday = dateKey(new Date(Date.now() - 864e5));
+  const streak = daily.last === today || daily.last === yesterday ? daily.streak : 0;
+  $('dailySub').textContent = daily.last === today ? `Solved ✓ · streak ${streak}` : streak ? `Keep your ${streak}-day streak` : 'New puzzle today';
+}
 let toastTimer = 0;
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1800); }
 
-function goHome() { showOverlay('home'); updateHome(); L = null; tubes = []; }
+function goHome() { showOverlay('home'); updateHome(); L = null; tubes = []; hid = []; hint = null; }
 function play() {
-  Sfx.unlock();
-  const n = progress.level;
-  const saved = store.get('tt.current', null);
+  Sfx.unlock(); refillHelpers();
   showOverlay(null);
-  loadLevel(n, saved && saved.n === n);
+  loadLevel(progress.level, true);
 }
+function playDaily() {
+  Sfx.unlock(); refillHelpers();
+  showOverlay(null);
+  loadGame(makeDaily(), true);
+}
+function playZen(fresh) {
+  Sfx.unlock(); refillHelpers();
+  const saved = fresh ? null : store.get(saveKey('zen'), null);
+  const seed = saved && saved.seed ? saved.seed : (Date.now() % 1000000007) | 0;
+  showOverlay(null);
+  loadGame(makeZen(seed), !!saved);
+}
+function openLevels() {
+  const list = $('levelsList');
+  const chapters = Math.max(1, Math.ceil(progress.level / 25)) + 1;
+  let html = '';
+  for (let c = 0; c < chapters; c++) {
+    const from = c * 25 + 1, to = from + 24;
+    let stars = 0; for (let n = from; n <= to; n++) stars += progress.stars[n] || 0;
+    html += `<div class="chap"><h3>Chapter ${c + 1} <span>${from}–${to} · ★ ${stars}/75</span></h3><div class="grid5">`;
+    for (let n = from; n <= to; n++) {
+      const st = progress.stars[n] || 0, locked = n > progress.level;
+      html += `<button class="lv${n === progress.level ? ' cur' : ''}" data-n="${n}" ${locked ? 'disabled' : ''}>${locked ? '🔒' : n}` +
+        `<small>${'★'.repeat(st)}</small>${!locked && hiddenLevel(n) && !st ? '<span class="q">?</span>' : ''}</button>`;
+    }
+    html += '</div></div>';
+  }
+  list.innerHTML = html;
+  showOverlay('levels');
+  const cur = list.querySelector('.lv.cur');
+  if (cur) cur.scrollIntoView({ block: 'center' });
+}
+$('levelsList').addEventListener('click', e => {
+  const b = e.target.closest('.lv'); if (!b || b.disabled) return;
+  Sfx.unlock(); refillHelpers();
+  showOverlay(null);
+  loadLevel(+b.dataset.n, true);
+});
 
 $('playBtn').onclick = play;
+$('dailyBtn').onclick = playDaily;
+$('zenBtn').onclick = () => playZen(false);
+$('levelsBtn').onclick = openLevels;
+$('levelsClose').onclick = () => showOverlay('home');
+$('hintBtn').onclick = useHint;
+$('extraBtn').onclick = addExtraTube;
+$('stuckExtraBtn').onclick = () => { showOverlay(null); addExtraTube(); };
 $('homeBtn').onclick = goHome;
 $('homeSettingsBtn').onclick = () => openSettings('home');
 $('settingsBtn').onclick = () => openSettings(null);
 $('undoBtn').onclick = undo;
 $('restartBtn').onclick = restart;
-$('nextBtn').onclick = () => { showOverlay(null); loadLevel(progress.level, false); };
-$('replayBtn').onclick = () => { const n = L.n; showOverlay(null); loadLevel(n, false); };
+$('nextBtn').onclick = () => {
+  if (L.mode === 'daily') { goHome(); return; }
+  showOverlay(null);
+  if (L.mode === 'zen') playZen(true);
+  else loadLevel(Math.min(L.n + 1, progress.level), true);
+};
+$('replayBtn').onclick = () => { const def = L; showOverlay(null); loadGame(def, false); };
 $('stuckUndoBtn').onclick = () => { showOverlay(null); undo(); };
 $('stuckRestartBtn').onclick = () => { showOverlay(null); restart(); };
 $('settingsDone').onclick = () => { showOverlay(settingsReturn); };
@@ -838,6 +1088,7 @@ cv.addEventListener('pointerdown', e => {
 function onBack() {
   const o = current();
   if (o === 'settings') showOverlay(settingsReturn);
+  else if (o === 'levels') showOverlay('home');
   else if (o === 'home') { if (Native.app) Native.app.exitApp(); }
   else goHome();
 }
@@ -858,9 +1109,11 @@ function frame(ts) {
 }
 
 // Test hook
-window.__tt = { makeLevel, solve, levelParams, get state() { return { tubes, moves, history, selected, won, L, anim }; }, tapTube, undo, restart, loadLevel, progress };
+window.__tt = { makeLevel, makeDaily, makeZen, solve, levelParams, hiddenLevel, get state() { return { tubes, hid, moves, history, selected, won, L, anim, hint, undos, extraAdded }; },
+  tapTube, undo, restart, loadLevel, loadGame, useHint, addExtraTube, playDaily, playZen, openLevels, progress, helpers, daily };
 
 readTheme();
+refillHelpers();
 layout();
 updateHome();
 showOverlay('home');

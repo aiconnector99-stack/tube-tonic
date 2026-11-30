@@ -28,7 +28,15 @@ empty tube, if there is room. Fill every tube with a single color to win.
 - Capacitor 8 wrapper with app icon, splash screen and portrait lock
 - GitHub Actions builds a test APK on every push
 
-**Next:** Daily Tonic, Zen, hints and extra tubes (v0.4), then the shop (v0.5).
+**v0.4 — Modes & helpers**
+- **Daily Tonic:** one new puzzle per day (harder on weekends, hidden layers on Sundays) with a streak counter
+- **Zen:** endless relaxed puzzles with no par and unlimited undo
+- **Hint:** shows the next good pour with an arrow (3 free, +1 per day, +1 every 10 levels)
+- **Extra tube:** adds one empty tube to the current puzzle (3 free, +1 per day, +1 for every 3-day Daily streak)
+- **Hidden layers:** from level 51, some levels show lower layers as "?" until they are uncovered
+- **Level map:** chapters of 25 levels with stars; replay any unlocked level
+
+**Next:** the shop (v0.5): Supporter Pack, themes and helper bundles through Google Play.
 
 ## Getting the Android app
 
